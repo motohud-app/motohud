@@ -12,8 +12,6 @@
       --surface: #070707;
       --surface-2: #0f0f0f;
       --accent: #ff9e1c;
-      --accent-soft: rgba(255, 158, 28, 0.28);
-      --accent-glow: rgba(255, 158, 28, 0.14);
       --ink: #ffffff;
       --muted: #a1a1aa;
       --border: rgba(255, 158, 28, 0.45);
@@ -95,7 +93,6 @@
       border-color: var(--accent);
       font-weight: 800;
     }
-    .btn-accent:hover { opacity: 0.92; }
 
     /* HERO */
     .hero {
@@ -116,14 +113,12 @@
     }
     .hero-wordmark .w1 { color: var(--accent); }
     .hero-wordmark .w2 { color: var(--ink); }
-
     .hero-phone-wrap {
       position: relative;
       z-index: 2;
       max-width: 720px;
       margin: 0 auto 44px;
     }
-
     .hero-tagline {
       font-size: clamp(28px, 4.4vw, 48px);
       font-weight: 700;
@@ -159,7 +154,7 @@
       background: rgba(255,158,28,0.08);
     }
 
-    /* LANDSCAPE IPHONE MOCKUP (PURE CSS) */
+    /* LANDSCAPE IPHONE MOCKUP */
     .iphone-landscape {
       position: relative;
       width: 100%;
@@ -190,7 +185,6 @@
       object-fit: cover;
       display: block;
     }
-    /* Dynamic Island / Notch sul lato sinistro in landscape */
     .iphone-island {
       position: absolute;
       left: 10px;
@@ -208,16 +202,16 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 20px;
+      gap: 4px;
+      padding: 16px;
       text-align: center;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    .img-fallback strong { color: var(--accent); font-size: 14px; }
+    .img-fallback strong { color: var(--accent); font-size: 13px; }
 
-    /* FEATURE CARDS (STILE HUDME) */
+    /* FEATURE CARDS */
     .section { padding: 20px 0; }
     .feature-card {
       background: linear-gradient(180deg, #0a0a0a 0%, #040404 100%);
@@ -228,13 +222,9 @@
       grid-template-columns: 1fr 1.15fr;
       gap: clamp(24px, 4vw, 48px);
       align-items: center;
-      box-shadow: 0 0 40px rgba(255, 158, 28, 0.04) inset;
     }
-    .feature-card.reverse {
-      grid-template-columns: 1.15fr 1fr;
-    }
+    .feature-card.reverse { grid-template-columns: 1.15fr 1fr; }
     .feature-card.reverse .card-media { order: -1; }
-
     .card-eyebrow {
       font-size: 11px;
       font-weight: 800;
@@ -249,11 +239,6 @@
       line-height: 1.15;
       margin-bottom: 16px;
       letter-spacing: -0.02em;
-    }
-    .card-text {
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 14px;
     }
     .feature-list {
       list-style: none;
@@ -278,7 +263,7 @@
       background: var(--accent);
     }
 
-    /* TWO MINI CARDS (STILE BATTERY SAVER / ALWAYS ON DI HUDME) */
+    /* MINI CARDS */
     .mini-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -304,42 +289,61 @@
       font-weight: 900;
       margin-bottom: 16px;
     }
-    .mini-card h3 {
-      font-size: 21px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-    .mini-card p {
-      color: var(--muted);
-      font-size: 15px;
-    }
+    .mini-card h3 { font-size: 21px; font-weight: 800; margin-bottom: 10px; }
+    .mini-card p { color: var(--muted); font-size: 15px; }
 
-    /* ACCENT SWATCHES */
-    .swatches {
+    /* COLOR SHOWCASE SECTION (OPEN SLOT) */
+    .colors-card {
+      background: linear-gradient(180deg, #0a0a0a 0%, #040404 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(24px, 4vw, 44px);
+    }
+    .colors-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .color-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
+      gap: 8px;
     }
-    .swatch {
+    .color-tab {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 11px;
+      padding: 8px 13px;
       border-radius: 999px;
-      background: #111;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid var(--border-subtle);
+      background: #0d0d0d;
+      color: #e4e4e7;
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.6px;
+      cursor: pointer;
     }
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
+    .color-tab.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(255, 158, 28, 0.12);
+    }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .color-preview-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .color-caption {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 14px;
     }
 
-    /* PRICING FREE VS PRO */
+    /* PRICING */
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -358,37 +362,19 @@
       border-color: var(--accent);
       background: radial-gradient(circle at top right, rgba(255,158,28,0.12), #070707 60%);
     }
-    .price-tag {
-      font-size: 40px;
-      font-weight: 900;
-      color: var(--accent);
-      line-height: 1;
-    }
-    .price-note {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .price-tag { font-size: 40px; font-weight: 900; color: var(--accent); line-height: 1; }
+    .price-note { font-size: 13px; color: var(--muted); }
 
-    /* FULL-WIDTH LANDSCAPE SHOWCASE */
-    .showcase-center {
-      text-align: center;
-      padding: 56px 0 36px;
-    }
+    /* RAID SHOWCASE */
+    .showcase-center { text-align: center; padding: 56px 0 36px; }
     .showcase-center h2 {
       font-size: clamp(28px, 4.2vw, 46px);
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-bottom: 10px;
     }
-    .showcase-center p {
-      color: var(--muted);
-      margin-bottom: 34px;
-      font-size: 16px;
-    }
-    .showcase-phone {
-      max-width: 780px;
-      margin: 0 auto 36px;
-    }
+    .showcase-center p { color: var(--muted); margin-bottom: 34px; font-size: 16px; }
+    .showcase-phone { max-width: 780px; margin: 0 auto 36px; }
 
     /* SUPPORT & PRIVACY */
     .legal-grid {
@@ -403,15 +389,8 @@
       border-radius: var(--radius);
       padding: clamp(22px, 3vw, 34px);
     }
-    .legal-card h3 {
-      font-size: 20px;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-    .legal-card p, .legal-card li {
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .legal-card h3 { font-size: 20px; color: var(--accent); margin-bottom: 12px; }
+    .legal-card p, .legal-card li { color: var(--muted); font-size: 14px; }
     .legal-card ul {
       padding-left: 18px;
       margin-top: 8px;
@@ -447,23 +426,16 @@
       flex-wrap: wrap;
       gap: 14px;
     }
-    .footer-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
     .footer-links a { color: var(--muted); }
     .footer-links a:hover { color: var(--accent); }
 
-    /* RESPONSIVE */
     @media (max-width: 860px) {
       .feature-card,
       .feature-card.reverse,
       .mini-grid,
       .pricing-grid,
-      .legal-grid {
-        grid-template-columns: 1fr;
-      }
+      .legal-grid { grid-template-columns: 1fr; }
       .feature-card.reverse .card-media { order: 0; }
       .hero-wordmark { margin-bottom: -14px; }
     }
@@ -471,11 +443,11 @@
 </head>
 <body>
 
-  <!-- TOP NAVIGATION -->
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#" class="brand"><span>MOTO</span> HUD</a>
       <nav class="nav-actions">
+        <a href="#colori" class="btn" data-i18n="navColors">Colori</a>
         <a href="#free-pro" class="btn btn-accent" data-i18n="navPro">PRO 3,99 €</a>
         <a href="#supporto" class="btn" data-i18n="navSupport">Supporto</a>
         <button id="langToggle" class="btn" type="button">EN</button>
@@ -483,30 +455,20 @@
     </div>
   </header>
 
-  <!-- HERO -->
   <section class="hero">
     <div class="container">
-      <div class="hero-wordmark">
-        <span class="w1">MOTO</span><span class="w2">HUD</span>
-      </div>
-
+      <div class="hero-wordmark"><span class="w1">MOTO</span><span class="w2">HUD</span></div>
       <div class="hero-phone-wrap">
         <div class="iphone-landscape">
           <div class="iphone-island" aria-hidden="true"></div>
           <div class="iphone-screen">
-            <img src="img/hero-full.png" alt="Moto HUD layout FULL in tema DARK" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="img-fallback">
-              <strong>img/hero-full.png</strong>
-              <span>Carica qui lo screenshot FULL (DARK) in landscape</span>
-            </div>
+            <img src="img/hero-full.png" alt="Moto HUD FULL DARK" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback"><strong>img/hero-full.png</strong><span>Fallback</span></div>
           </div>
         </div>
       </div>
-
       <h1 class="hero-tagline" data-i18n="heroTagline">Solo ciò che conta. In un solo sguardo.</h1>
-      <p class="hero-sub" data-i18n="heroSub">
-        Strumentazione digitale offline per motociclisti su iPhone in landscape. Nessun account, zero abbonamenti, leggibilità immediata anche sotto il sole.
-      </p>
+      <p class="hero-sub" data-i18n="heroSub">Strumentazione digitale offline per motociclisti su iPhone in landscape. Nessun account, zero abbonamenti, leggibilità immediata anche sotto il sole.</p>
       <div class="hero-pills">
         <span class="pill accent">iOS · LANDSCAPE ONLY</span>
         <span class="pill">FULL · SPORT · TRAIL · RAID</span>
@@ -516,7 +478,6 @@
     </div>
   </section>
 
-  <!-- FEATURE 1: DISPLAY CHIARO + TEMA LCD -->
   <section class="section">
     <div class="container">
       <div class="feature-card">
@@ -535,11 +496,8 @@
           <div class="iphone-landscape">
             <div class="iphone-island" aria-hidden="true"></div>
             <div class="iphone-screen">
-              <img src="img/full-lcd.png" alt="Moto HUD tema LCD retrò" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="img-fallback">
-                <strong>img/full-lcd.png</strong>
-                <span>Carica qui lo screenshot FULL (LCD)</span>
-              </div>
+              <img src="img/full-lcd.png" alt="Moto HUD LCD" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="img-fallback"><strong>img/full-lcd.png</strong><span>Fallback</span></div>
             </div>
           </div>
         </div>
@@ -547,7 +505,6 @@
     </div>
   </section>
 
-  <!-- MINI CARDS: RAIN LOCK + OFFLINE -->
   <section class="section">
     <div class="container">
       <div class="mini-grid">
@@ -565,7 +522,6 @@
     </div>
   </section>
 
-  <!-- FEATURE 2: SPORT & TELEMETRIA -->
   <section class="section">
     <div class="container">
       <div class="feature-card reverse">
@@ -584,11 +540,8 @@
           <div class="iphone-landscape">
             <div class="iphone-island" aria-hidden="true"></div>
             <div class="iphone-screen">
-              <img src="img/sport.png" alt="Moto HUD layout SPORT" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="img-fallback">
-                <strong>img/sport.png</strong>
-                <span>Carica qui lo screenshot SPORT</span>
-              </div>
+              <img src="img/sport.png" alt="Moto HUD SPORT" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="img-fallback"><strong>img/sport.png</strong><span>Fallback</span></div>
             </div>
           </div>
         </div>
@@ -596,7 +549,6 @@
     </div>
   </section>
 
-  <!-- FEATURE 3: TRAIL & BAROMETRO -->
   <section class="section">
     <div class="container">
       <div class="feature-card">
@@ -614,11 +566,8 @@
           <div class="iphone-landscape">
             <div class="iphone-island" aria-hidden="true"></div>
             <div class="iphone-screen">
-              <img src="img/trail.png" alt="Moto HUD layout TRAIL" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="img-fallback">
-                <strong>img/trail.png</strong>
-                <span>Carica qui lo screenshot TRAIL</span>
-              </div>
+              <img src="img/trail.png" alt="Moto HUD TRAIL" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="img-fallback"><strong>img/trail.png</strong><span>Fallback</span></div>
             </div>
           </div>
         </div>
@@ -626,7 +575,6 @@
     </div>
   </section>
 
-  <!-- FEATURE 4: PERSONALIZZAZIONE & VELOX -->
   <section class="section">
     <div class="container">
       <div class="feature-card reverse">
@@ -639,24 +587,13 @@
             <li data-i18n="f4Li3">Avvisi autovelox offline con schermata ad alto contrasto e toni audio in interfono/casco (attivabili/disattivabili).</li>
             <li data-i18n="f4Li4">Tasto TEST ALERT integrato per verificare volume e visibilità prima di partire.</li>
           </ul>
-          <div class="swatches">
-            <span class="swatch"><span class="dot" style="background:#ff9e1c"></span>AMBER</span>
-            <span class="swatch"><span class="dot" style="background:#ff3338"></span>CORSA RED</span>
-            <span class="swatch"><span class="dot" style="background:#38e65c"></span>ACID GREEN</span>
-            <span class="swatch"><span class="dot" style="background:#3d94ff"></span>RACE BLUE</span>
-            <span class="swatch"><span class="dot" style="background:#fad124"></span>RALLY YELLOW</span>
-            <span class="swatch"><span class="dot" style="background:#29dbf5"></span>ICE CYAN</span>
-          </div>
         </div>
         <div class="card-media">
           <div class="iphone-landscape">
             <div class="iphone-island" aria-hidden="true"></div>
             <div class="iphone-screen">
-              <img src="img/settings.png" alt="Impostazioni Moto HUD" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="img-fallback">
-                <strong>img/settings.png</strong>
-                <span>Carica qui lo screenshot IMPOSTAZIONI</span>
-              </div>
+              <img src="img/settings.png" alt="Moto HUD Settings" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="img-fallback"><strong>img/settings.png</strong><span>Fallback</span></div>
             </div>
           </div>
         </div>
@@ -664,7 +601,38 @@
     </div>
   </section>
 
-  <!-- SHOWCASE RAID -->
+  <!-- SEZIONE APERTA: SCHERMATE NEI VARI COLORI -->
+  <section id="colori" class="section">
+    <div class="container">
+      <div class="colors-card">
+        <div class="colors-header">
+          <div>
+            <div class="card-eyebrow" data-i18n="colorsEyebrow">PALETTE &amp; VARIANTI · PRO</div>
+            <h2 class="card-title" style="margin-bottom:0;" data-i18n="colorsTitle">Stesso cruscotto, sei anime</h2>
+          </div>
+          <div class="color-tabs" role="tablist">
+            <button class="color-tab active" data-img="img/hero-full.png" data-label="AMBER" type="button"><span class="dot" style="background:#ff9e1c"></span>AMBER</button>
+            <button class="color-tab" data-img="img/color-red.png" data-label="CORSA RED" type="button"><span class="dot" style="background:#ff3338"></span>CORSA RED</button>
+            <button class="color-tab" data-img="img/color-green.png" data-label="ACID GREEN" type="button"><span class="dot" style="background:#38e65c"></span>ACID GREEN</button>
+            <button class="color-tab" data-img="img/color-blue.png" data-label="RACE BLUE" type="button"><span class="dot" style="background:#3d94ff"></span>RACE BLUE</button>
+            <button class="color-tab" data-img="img/color-yellow.png" data-label="RALLY YELLOW" type="button"><span class="dot" style="background:#fad124"></span>RALLY YELLOW</button>
+            <button class="color-tab" data-img="img/color-cyan.png" data-label="ICE CYAN" type="button"><span class="dot" style="background:#29dbf5"></span>ICE CYAN</button>
+          </div>
+        </div>
+        <div class="color-preview-wrap">
+          <div class="iphone-landscape">
+            <div class="iphone-island" aria-hidden="true"></div>
+            <div class="iphone-screen">
+              <img id="colorPreviewImg" src="img/hero-full.png" alt="Anteprima colore Moto HUD" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="img-fallback"><strong id="colorFallbackName">img/hero-full.png</strong><span>Color slot</span></div>
+            </div>
+          </div>
+          <p class="color-caption" id="colorCaption" data-i18n="colorsCaption">Slot pronto per i tuoi screenshot colorati (img/color-red.png, img/color-green.png, ecc.).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="showcase-center">
     <div class="container">
       <h2 data-i18n="raidTitle">Modalità RAID. Pronta per le lunghe tappe.</h2>
@@ -673,18 +641,14 @@
         <div class="iphone-landscape">
           <div class="iphone-island" aria-hidden="true"></div>
           <div class="iphone-screen">
-            <img src="img/raid.png" alt="Moto HUD layout RAID" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="img-fallback">
-              <strong>img/raid.png</strong>
-              <span>Carica qui lo screenshot RAID</span>
-            </div>
+            <img src="img/raid.png" alt="Moto HUD RAID" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback"><strong>img/raid.png</strong><span>Fallback</span></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FREE VS PRO -->
   <section id="free-pro" class="section">
     <div class="container">
       <div class="pricing-grid">
@@ -694,141 +658,4 @@
           <p class="price-note" data-i18n="freeNote">Subito pronta sul manubrio, senza limiti di tempo.</p>
           <ul class="feature-list">
             <li data-i18n="freeLi1">Layout FULL completo (Velocità GPS, ALT, PEND, BUIO, BATT)</li>
-            <li data-i18n="freeLi2">Trip 1 &amp; Trip 2 persistenti, CAP, Ride Time e velocità media</li>
-            <li data-i18n="freeLi3">Temi LCD retrò, DARK OLED e AUTO al tramonto</li>
-            <li data-i18n="freeLi4">Calibrazione sensori, unità KM/H o MPH e Rain Lock</li>
-          </ul>
-        </div>
-
-        <div class="price-card pro">
-          <div class="card-eyebrow">MOTO HUD PRO</div>
-          <div class="price-tag">3,99 €</div>
-          <p class="price-note" data-i18n="proNote">Sblocco unico a vita. Zero abbonamenti, legato al tuo ID Apple.</p>
-          <ul class="feature-list">
-            <li data-i18n="proLi1">Tutti i layout dedicati: SPORT, TRAIL e RAID</li>
-            <li data-i18n="proLi2">Tutti i 6 colori accento per il tema DARK</li>
-            <li data-i18n="proLi3">Pannello Telemetria Dinamica (Piega &amp; Brake G) anche in FULL</li>
-            <li data-i18n="proLi4">Avvisi autovelox offline e audio casco/interfono</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRIVACY & SUPPORT -->
-  <section id="supporto" class="section">
-    <div class="container">
-      <div class="legal-grid">
-        <div class="legal-card" id="privacy">
-          <h3 data-i18n="privTitle">Privacy Policy (Data Not Collected)</h3>
-          <p data-i18n="privLead">Moto HUD funziona interamente in locale sul dispositivo. Non raccogliamo, vendiamo né trasmettiamo dati personali a server esterni.</p>
-          <ul>
-            <li data-i18n="privLi1"><strong>Posizione e bussola:</strong> usate solo in tempo reale sul dispositivo per velocità, trip, quota, tramonto e avvisi di prossimità locali.</li>
-            <li data-i18n="privLi2"><strong>Movimento e barometro:</strong> usati solo in locale per piega, decelerazione G, pendenza e pressione atmosferica.</li>
-            <li data-i18n="privLi3"><strong>Acquisti:</strong> gestiti interamente da Apple StoreKit tramite il tuo ID Apple.</li>
-          </ul>
-        </div>
-
-        <div class="legal-card">
-          <h3 data-i18n="supTitle">Supporto, Sicurezza &amp; Credits</h3>
-          <p data-i18n="supLead">Usa sempre Moto HUD su un supporto stabile e non interagire con lo schermo durante la marcia. I dati di telemetria e gli avvisi autovelox sono di supporto indicativo e vanno usati nel rispetto del Codice della Strada locale.</p>
-          <p style="margin-top:8px;" data-i18n="osmText">Dati postazioni autovelox offline basati su OpenStreetMap (© OpenStreetMap contributors, ODbL).</p>
-          <a class="mail-box" href="mailto:motohud.app@gmail.com">✉ motohud.app@gmail.com</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container footer-inner">
-      <div><strong style="color:#fff">MOTO <span style="color:var(--accent)">HUD</span></strong> · <span data-i18n="footerTag">Creata da un appassionato di moto, per chi ama la moto.</span></div>
-      <div class="footer-links">
-        <a href="#free-pro">Free vs PRO</a>
-        <a href="#privacy">Privacy Policy</a>
-        <a href="#supporto" data-i18n="navSupport">Supporto</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const dict = {
-      en: {
-        navPro: "PRO €3.99",
-        navSupport: "Support",
-        heroTagline: "Only what matters. In a single glance.",
-        heroSub: "Offline landscape digital instrument cluster for iPhone riders. No account, zero subscriptions, high-contrast legibility even in direct sunlight.",
-        pillOneTime: "PRO €3.99 ONE-TIME",
-        f1Eyebrow: "HIGH-CONTRAST DISPLAY",
-        f1Title: "HUD cockpit readable in a split second",
-        f1Li1: "Built natively in landscape for handlebar mounting.",
-        f1Li2: "Dual style: retro 7-segment LCD for bright daylight and modern DARK OLED for night rides.",
-        f1Li3: "AUTO theme switching synced with local sunset calculated from your GPS position.",
-        f1Li4: "Top bar in FULL showing altitude, barometric slope, minutes to dusk, and battery.",
-        f1Li5: "Persistent Trip 1 and Trip 2 with individual long-press reset.",
-        m1Title: "Rain Lock protection",
-        m1Text: "Lock the screen with one tap or by holding the settings icon: rain drops won't switch layouts or reset trips. Safe 1.5s long-press unlock.",
-        m2Title: "100% Offline & Zero Accounts",
-        m2Text: "GPS, barometer, gyroscope, and offline speed camera database run locally on your iPhone with no cellular data, no login, and no location tracking.",
-        f2Eyebrow: "SPORT MODE · PRO",
-        f2Title: "Live lean angle and braking G telemetry",
-        f2Li1: "Segmented lean arc with smooth needle and peak markers.",
-        f2Li2: "Separate MAX L and MAX R peak readouts always visible at the arc edges.",
-        f2Li3: "Dedicated BRAKE G bar with MAX G peak tracking.",
-        f2Li4: "Dedicated MAX reset chip to clear dynamic peaks without touching your Trips.",
-        f2Li5: "One-tap upright calibration to zero lean angle, slope, and relative altitude.",
-        f3Eyebrow: "TRAIL MODE · PRO",
-        f3Title: "Compass, inclinometer and barometer for off-road",
-        f3Li1: "Rotating round compass dial with heading degrees and cardinal direction.",
-        f3Li2: "Graphical slope inclinometer powered by the barometric altimeter.",
-        f3Li3: "Live barometric pressure (hPa), altitude (M or FT), and GPS speed.",
-        f3Li4: "Clear GPS coordinates along the bottom for quick reference or emergencies.",
-        f4Eyebrow: "CUSTOMISATION & SAFETY",
-        f4Title: "Match your bike and ride with confidence",
-        f4Li1: "6 custom accent colors to match your motorcycle cockpit.",
-        f4Li2: "Metric (KM/H · M) or Imperial (MPH · FT) units in one tap.",
-        f4Li3: "Offline speed camera alerts with high-contrast warning screen and helmet intercom audio (toggleable).",
-        f4Li4: "Built-in TEST ALERT button to check audio volume and screen clarity before riding.",
-        raidTitle: "RAID Mode. Built for long stages.",
-        raidSub: "Dual Trip meters, oversized GPS speed, CAP heading, dusk countdown, and GPS coordinates.",
-        freeLabel: "FREE VERSION",
-        freeNote: "Ready for your handlebars right away, no time limits.",
-        freeLi1: "Full FULL layout (GPS Speed, ALT, SLOPE, DUSK, BATT)",
-        freeLi2: "Persistent Trip 1 & Trip 2, CAP heading, Ride Time, and Avg Speed",
-        freeLi3: "Retro LCD, DARK OLED, and AUTO sunset themes",
-        freeLi4: "Sensor calibration, KM/H or MPH units, and Rain Lock",
-        proNote: "Single lifetime unlock. Zero subscriptions, tied to your Apple ID.",
-        proLi1: "All dedicated layouts: SPORT, TRAIL, and RAID",
-        proLi2: "All 6 custom accent colors for DARK theme",
-        proLi3: "Dynamics panel (Lean Angle & Brake G) inside FULL",
-        proLi4: "Offline speed camera alerts & helmet audio",
-        privTitle: "Privacy Policy (Data Not Collected)",
-        privLead: "Moto HUD runs entirely locally on your device. We do not collect, sell, or transmit personal data to external servers.",
-        privLi1: "Location & Compass: used only in real time on-device for speed, trips, altitude, sunset, and local proximity alerts.",
-        privLi2: "Motion & Barometer: used only locally for lean angle, braking G, slope, and atmospheric pressure.",
-        privLi3: "Purchases: handled directly by Apple StoreKit through your Apple ID.",
-        supTitle: "Support, Safety & Credits",
-        supLead: "Always mount your iPhone securely and never interact with the screen while riding. Telemetry and speed camera alerts are informational aids only; always obey local traffic laws.",
-        osmText: "Offline speed camera data powered by OpenStreetMap (© OpenStreetMap contributors, ODbL).",
-        footerTag: "Built by a rider, for riders."
-      }
-    };
-
-    const originals = {};
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-      originals[el.dataset.i18n] = el.innerHTML;
-    });
-
-    let currentLang = "it";
-    const toggle = document.getElementById("langToggle");
-    toggle.addEventListener("click", () => {
-      currentLang = currentLang === "it" ? "en" : "it";
-      document.documentElement.lang = currentLang;
-      toggle.textContent = currentLang === "it" ? "EN" : "IT";
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.dataset.i18n;
-        el.innerHTML = currentLang === "en" ? (dict.en[key] || originals[key]) : originals[key];
-      });
-    });
-  </script>
-</body>
-</html>
+            <li data-i18n="freeLi2">Trip 1 &amp; Trip 2 persistenti
