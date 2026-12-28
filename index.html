@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Moto HUD — Strumentazione Digitale per Moto &amp; Rally</title>
+  <link rel="icon" type="image/png" href="pro%20icon.png" />
+  <link rel="apple-touch-icon" href="pro%20icon.png" />
+  <meta property="og:image" content="https://motohud-app.github.io/motohud/pro%20icon.png" />
   <style>
     :root {
       --bg: #070707;
@@ -64,7 +67,15 @@
       letter-spacing: 0.08em;
       font-size: 0.98rem;
     }
-
+.brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 158, 27, 0.35);
+      box-shadow: 0 0 12px rgba(255, 158, 27, 0.28);
+      display: block;
+    }
     .brand-dot {
       width: 10px;
       height: 10px;
@@ -387,8 +398,8 @@
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#">
-        <span class="brand-dot"></span>
+<a class="brand" href="#">
+        <img class="brand-icon" src="pro%20icon.png" alt="Moto HUD icon" />
         <span>MOTO HUD</span>
       </a>
       <div class="nav-actions">
