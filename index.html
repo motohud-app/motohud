@@ -333,24 +333,25 @@
     .muted { color: var(--muted); }
     a { color: var(--accent); }
 
-    /* Reveal animation */
-    .reveal-card {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-
-    .reveal-card.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     footer {
       margin-top: 28px;
       border-top: 1px solid var(--border);
       padding: 24px 0 44px;
       color: var(--muted);
       font-size: 0.88rem;
+    }
+
+    /* Reveal animation (solo se JS attiva .reveal-ready) */
+    .reveal-ready .reveal-card {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal-ready .reveal-card.is-visible,
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: none;
     }
 
     [data-lang="en"] { display: none; }
@@ -362,6 +363,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .hero-wordmark { transform: none; will-change: auto; }
+      .reveal-ready .reveal-card,
       .reveal-card { opacity: 1; transform: none; transition: none; }
     }
 
@@ -374,211 +376,4 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="#">
-        <span class="brand-dot"></span>
-        <span>MOTO HUD</span>
-      </a>
-      <div class="nav-actions">
-        <nav class="nav-links">
-          <a href="#modes" data-lang="it">Modalità</a>
-          <a href="#modes" data-lang="en">Modes</a>
-          <a href="#colors" data-lang="it">Colori</a>
-          <a href="#colors" data-lang="en">Colors</a>
-          <a href="#guide" data-lang="it">Guida</a>
-          <a href="#guide" data-lang="en">Guide</a>
-          <a href="#privacy" data-lang="it">Privacy</a>
-          <a href="#privacy" data-lang="en">Privacy</a>
-        </nav>
-        <button class="lang-btn" id="toggleLang" type="button" aria-label="Switch language">EN</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <div class="eyebrow" data-lang="it">iOS Landscape · Sensori Locali</div>
-      <div class="eyebrow" data-lang="en">iOS Landscape · Local Sensors</div>
-
-      <h1 class="hero-wordmark" aria-label="MOTO HUD">MOTO <span>HUD</span></h1>
-
-      <div class="hero-stage">
-        <div class="device-frame">
-          <img src="img/hero-full.png" alt="Moto HUD FULL layout" onerror="this.style.opacity='0.15'" />
-        </div>
-
-        <p class="hero-sub" data-lang="it">
-          Cruscotto digitale per moto e rally: leggibile al sole o di notte, con doppio trip, dinamica di piega/frenata e avvisi autovelox offline.
-        </p>
-        <p class="hero-sub" data-lang="en">
-          Focused motorcycle and rally cluster: crisp in daylight or night rides, with dual trip, lean/brake dynamics, and offline speed camera alerts.
-        </p>
-
-        <div class="hero-cta">
-          <a class="btn-primary" href="#modes" data-lang="it">Esplora i Layout</a>
-          <a class="btn-primary" href="#modes" data-lang="en">Explore Layouts</a>
-          <a class="btn-secondary" href="#privacy" data-lang="it">Privacy & Sicurezza</a>
-          <a class="btn-secondary" href="#privacy" data-lang="en">Privacy & Safety</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="modes">
-      <div class="section-head">
-        <h2 data-lang="it">Layout pensati per il terreno</h2>
-        <h2 data-lang="en">Layouts tuned for the road</h2>
-        <p data-lang="it">FULL, SPORT e RAID con focus ottico dedicato.</p>
-        <p data-lang="en">FULL, SPORT, and RAID with dedicated visual focus.</p>
-      </div>
-
-      <div class="modes-grid">
-        <article class="mode-card mode-card--sport reveal-card">
-          <img src="img/sport.png" alt="Moto HUD SPORT layout" onerror="this.style.opacity='0.15'" />
-          <div class="card-tag">SPORT · GLOW</div>
-          <h3 data-lang="it">Arco Piega & Frenata G</h3>
-          <h3 data-lang="en">Lean Arc & Brake G</h3>
-          <p data-lang="it">Scala angoli, marcatori MAX SX/DX, barra G frenata e velocità centrale.</p>
-          <p data-lang="en">Angle arc, MAX L/R markers, braking G bar, and center speed.</p>
-        </article>
-
-        <article class="mode-card mode-card--raid reveal-card">
-          <img src="img/raid.png" alt="Moto HUD RAID layout" onerror="this.style.opacity='0.15'" />
-          <div class="card-tag">RAID · GLOW</div>
-          <h3 data-lang="it">Doppio Trip & Rotta</h3>
-          <h3 data-lang="en">Dual Trip & Heading</h3>
-          <p data-lang="it">Trip 1 e Trip 2 sempre visibili, coordinate GPS e riferimento tramonto.</p>
-          <p data-lang="en">Trip 1 and Trip 2 side by side, GPS coordinates, and dusk countdown.</p>
-        </article>
-
-        <article class="mode-card reveal-card">
-          <img src="img/trail.png" alt="Moto HUD TRAIL layout" onerror="this.style.opacity='0.15'" />
-          <div class="card-tag">TRAIL</div>
-          <h3 data-lang="it">Bussola, Pendenza & Baro</h3>
-          <h3 data-lang="en">Compass, Slope & Baro</h3>
-          <p data-lang="it">Quadrante rotta, inclinometro con sagoma moto e trend pressione.</p>
-          <p data-lang="en">Heading dial, slope inclinometer, and barometric trend.</p>
-        </article>
-
-        <article class="mode-card reveal-card">
-          <img src="img/full-lcd.png" alt="Moto HUD LCD contrast layout" onerror="this.style.opacity='0.15'" />
-          <div class="card-tag">LCD / SETTINGS</div>
-          <h3 data-lang="it">Alto Contrasto & Blocco Pioggia</h3>
-          <h3 data-lang="en">High Contrast & Rain Lock</h3>
-          <p data-lang="it">Leggibilità diretta al sole, database velox locale e blocco anti-goccia.</p>
-          <p data-lang="en">Direct-sun readability, local camera DB, and rain touch lock.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="block" id="colors">
-      <div class="section-head">
-        <h2 data-lang="it">Palette Accento</h2>
-        <h2 data-lang="en">Accent Palette</h2>
-        <p data-lang="it">Anteprima rapida dei colori disponibili in app.</p>
-        <p data-lang="en">Quick preview of available accent colors.</p>
-      </div>
-
-      <div class="swatch-bar" role="tablist">
-        <button class="swatch-btn is-active" data-img="img/hero-full.png" style="--swatch:#ff9e1b">
-          <span class="swatch-dot"></span>AMBER
-        </button>
-        <button class="swatch-btn" data-img="img/color-red.png" style="--swatch:#ff3338">
-          <span class="swatch-dot"></span>CORSA RED
-        </button>
-        <button class="swatch-btn" data-img="img/color-green.png" style="--swatch:#38e65c">
-          <span class="swatch-dot"></span>ACID GREEN
-        </button>
-        <button class="swatch-btn" data-img="img/color-blue.png" style="--swatch:#3d94ff">
-          <span class="swatch-dot"></span>RACE BLUE
-        </button>
-        <button class="swatch-btn" data-img="img/color-yellow.png" style="--swatch:#fad124">
-          <span class="swatch-dot"></span>RALLY YELLOW
-        </button>
-        <button class="swatch-btn" data-img="img/color-cyan.png" style="--swatch:#29dbf5">
-          <span class="swatch-dot"></span>ICE CYAN
-        </button>
-      </div>
-
-      <div class="device-frame reveal-card">
-        <img id="colorPreview" src="img/hero-full.png" alt="Moto HUD accent preview" onerror="this.style.opacity='0.15'" />
-      </div>
-    </section>
-
-    <section class="block" id="guide">
-      <div class="legal-card reveal-card" data-lang="it">
-        <h3>Guida Rapida</h3>
-        <ul>
-          <li><strong>CALIBRA:</strong> a moto dritta per azzerare piega e quota di riferimento.</li>
-          <li><strong>TRIP 1 / TRIP 2:</strong> tocca per alternare; pressione prolungata per reset confermato.</li>
-          <li><strong>VELOX:</strong> database locale OpenStreetMap con filtro direzionale e toggle ON/OFF.</li>
-        </ul>
-      </div>
-      <div class="legal-card reveal-card" data-lang="en">
-        <h3>Quick Start</h3>
-        <ul>
-          <li><strong>CALIBRATE:</strong> while upright to zero lean angle and altitude baseline.</li>
-          <li><strong>TRIP 1 / TRIP 2:</strong> tap to switch; long-press for confirmed reset.</li>
-          <li><strong>CAMERAS:</strong> local OpenStreetMap DB with directional filtering and ON/OFF toggle.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="block" id="privacy">
-      <div class="legal-card reveal-card" data-lang="it">
-        <h3>Privacy & Sicurezza</h3>
-        <p>Nessun tracciamento o invio a server esterni: GPS, sensori e trip restano sul dispositivo. Strumento ausiliario: usa solo supporti sicuri e rispetta le norme locali (inclusi i Paesi con restrizioni sui rilevatori di velocità).</p>
-        <p class="muted">Supporto: <a href="mailto:motohud.app@gmail.com">motohud.app@gmail.com</a></p>
-      </div>
-      <div class="legal-card reveal-card" data-lang="en">
-        <h3>Privacy & Safety</h3>
-        <p>Zero tracking or external servers: GPS, sensors, and trips stay on-device. Supplementary aid only: use secure mounts and follow local laws (including countries restricting speed-camera alerts).</p>
-        <p class="muted">Support: <a href="mailto:motohud.app@gmail.com">motohud.app@gmail.com</a></p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <span>Moto HUD · Speed camera data © OpenStreetMap contributors (ODbL)</span>
-    </div>
-  </footer>
-
-  <script>
-    // Lingua automatica dispositivo + switch manuale
-    const toggleBtn = document.getElementById("toggleLang");
-    const preferredLangs = navigator.languages || [navigator.language || "en"];
-    const startsItalian = preferredLangs.some(l => String(l).toLowerCase().startsWith("it"));
-
-    function applyLang(isEn) {
-      document.body.classList.toggle("en", isEn);
-      document.documentElement.lang = isEn ? "en" : "it";
-      toggleBtn.textContent = isEn ? "IT" : "EN";
-    }
-    applyLang(!startsItalian);
-
-    toggleBtn.addEventListener("click", () => {
-      applyLang(!document.body.classList.contains("en"));
-    });
-
-    // Switch anteprima colori
-    const preview = document.getElementById("colorPreview");
-    document.querySelectorAll(".swatch-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".swatch-btn").forEach(b => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        preview.style.opacity = "1";
-        preview.src = btn.dataset.img;
-      });
-    });
-
-    // Parallasse leggero wordmark + reveal card (rispettando reduced motion)
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const wordmark = document.querySelector(".hero-wordmark");
-
-    if (!reducedMotion && wordmark) {
-      let ticking = false;
-      window.addEventListener("scroll", () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-          const y = Math.min(window.scrollY * 0.2
+    <div class
