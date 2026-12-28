@@ -1,628 +1,751 @@
 <!DOCTYPE html>
 <html lang="it">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moto HUD — Strumentazione Digitale per Moto & Rally</title>
-  <style>
-    :root {
-      --bg: #070707;
-      --panel: #111111;
-      --border: #262626;
-      --border-strong: #3a3a3a;
-      --ink: #f5f5f4;
-      --muted: #a1a1aa;
-      --accent: #ff9e1b;
-      --accent-soft: rgba(255, 158, 27, 0.14);
-      --wordmark-y: 0px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Top Nav */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(7, 7, 7, 0.86);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 62px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      font-size: 0.98rem;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      background: var(--accent);
-      border-radius: 2px;
-      box-shadow: 0 0 12px rgba(255, 158, 27, 0.7);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-size: 0.9rem;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 16px;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-
-    .nav-links a:hover { color: var(--ink); }
-
-    .lang-btn {
-      background: var(--panel);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 6px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-    }
-
-    .lang-btn:hover { background: var(--accent-soft); }
-
-    /* Hero + Wordmark Glow */
-    .hero {
-      position: relative;
-      padding: 46px 0 38px;
-      text-align: center;
-      background:
-        radial-gradient(ellipse 72% 44% at 50% 22%, rgba(255, 158, 27, 0.25), rgba(255, 158, 27, 0.07) 48%, transparent 74%),
-        var(--bg);
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 5px 12px;
-      border: 1px solid rgba(255, 158, 27, 0.35);
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .hero-wordmark {
-      margin: 0;
-      font-size: clamp(64px, 15.5vw, 206px);
-      font-weight: 950;
-      letter-spacing: -0.045em;
-      line-height: 0.86;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.92);
-      text-shadow:
-        0 0 56px rgba(255, 158, 27, 0.26),
-        0 10px 40px rgba(0, 0, 0, 0.85);
-      transform: translate3d(0, var(--wordmark-y), 0);
-      will-change: transform;
-      user-select: none;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-wordmark span {
-      color: var(--accent);
-    }
-
-    .hero-stage {
-      position: relative;
-      z-index: 2;
-      margin-top: -36px;
-    }
-
-    .hero-sub {
-      margin: 18px auto 24px;
-      max-width: 650px;
-      color: var(--muted);
-      font-size: 1.04rem;
-    }
-
-    .hero-cta {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      background: var(--accent);
-      color: #090909;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.92rem;
-      padding: 12px 20px;
-      border-radius: 8px;
-    }
-
-    .btn-secondary {
-      display: inline-block;
-      background: var(--panel);
-      color: var(--ink);
-      border: 1px solid var(--border-strong);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 12px 20px;
-      border-radius: 8px;
-    }
-
-    /* Device Frame */
-    .device-frame {
-      position: relative;
-      background: #0d0d0d;
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 12px;
-      box-shadow:
-        0 26px 70px rgba(0, 0, 0, 0.78),
-        0 0 90px rgba(255, 158, 27, 0.12);
-      overflow: hidden;
-    }
-
-    .device-frame img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 19.5 / 9;
-      object-fit: cover;
-      border-radius: 12px;
-      background: #050505;
-    }
-
-    /* Sections */
-    section.block { padding: 34px 0; }
-
-    .section-head { margin-bottom: 18px; }
-    .section-head h2 { margin: 0 0 6px; font-size: 1.45rem; letter-spacing: -0.01em; }
-    .section-head p { margin: 0; color: var(--muted); }
-
-    .modes-grid,
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .mode-card,
-    .card {
-      position: relative;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      overflow: hidden;
-    }
-
-    /* Glow mirato su SPORT e RAID */
-    .mode-card--sport {
-      border-color: rgba(255, 158, 27, 0.42);
-      background:
-        radial-gradient(circle at 82% 16%, rgba(255, 158, 27, 0.20), transparent 58%),
-        var(--panel);
-      box-shadow: 0 0 42px rgba(255, 158, 27, 0.10);
-    }
-
-    .mode-card--raid {
-      border-color: rgba(255, 158, 27, 0.36);
-      background:
-        radial-gradient(circle at 18% 84%, rgba(255, 158, 27, 0.18), transparent 60%),
-        var(--panel);
-      box-shadow: 0 0 38px rgba(255, 158, 27, 0.08);
-    }
-
-    .mode-card img {
-      width: 100%;
-      aspect-ratio: 19.5 / 9;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
-      background: #060606;
-    }
-
-    .card-tag {
-      color: var(--accent);
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .mode-card h3,
-    .card h3 { margin: 0 0 6px; font-size: 1.12rem; }
-    .mode-card p,
-    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
-
-    /* Palette Switcher */
-    .swatch-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .swatch-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--panel);
-      color: var(--ink);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .swatch-btn.is-active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
-    }
-
-    .swatch-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: var(--swatch, var(--accent));
-    }
-
-    .legal-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 14px;
-    }
-
-    .legal-card h3 { margin: 0 0 10px; color: var(--accent); font-size: 1.12rem; }
-    .legal-card p, .legal-card li { font-size: 0.96rem; }
-    .legal-card ul { margin: 8px 0 0; padding-left: 20px; }
-    .legal-card li { margin-bottom: 6px; }
-    .muted { color: var(--muted); }
-    a { color: var(--accent); }
-
-    footer {
-      margin-top: 28px;
-      border-top: 1px solid var(--border);
-      padding: 24px 0 44px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    /* Reveal animation (solo se JS attiva .reveal-ready) */
-    .reveal-ready .reveal-card {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-
-    .reveal-ready .reveal-card.is-visible,
-    .reveal-card.is-visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    [data-lang="en"] { display: none; }
-    body.en [data-lang="it"] { display: none; }
-    body.en [data-lang="en"] { display: block; }
-    body.en span[data-lang="en"],
-    body.en a[data-lang="en"] { display: inline; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .hero-wordmark { transform: none; will-change: auto; }
-      .reveal-ready .reveal-card,
-      .reveal-card { opacity: 1; transform: none; transition: none; }
-    }
-
-    @media (max-width: 780px) {
-      .nav-links { display: none; }
-      .modes-grid, .cards-grid { grid-template-columns: 1fr; }
-      .hero-stage { margin-top: -18px; }
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-<<<<<<< HEAD
-    <div class="container topbar-inner">
-      <a class="brand" href="#">
-        <span class="brand-dot"></span>
-        <span>MOTO HUD</span>
-      </a>
-      <div class="nav-actions">
-        <nav class="nav-links">
-          <a href="#modes" data-lang="it">Modalità</a>
-          <a href="#modes" data-lang="en">Modes</a>
-          <a href="#colors" data-lang="it">Colori</a>
-          <a href="#colors" data-lang="en">Colors</a>
-          <a href="#guide" data-lang="it">Guida</a>
-          <a href="#guide" data-lang="en">Guide</a>
-          <a href="#privacy" data-lang="it">Privacy</a>
-          <a href="#privacy" data-lang="en">Privacy</a>
-        </nav>
-        <button class="lang-btn" id="toggleLang" type="button" aria-label="Switch language">EN</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <div class="eyebrow" data-lang="it">iOS Landscape · Sensori Locali</div>
-      <div class="eyebrow" data-lang="en">iOS Landscape · Local Sensors</div>
-
-      <h1 class="hero-wordmark" aria-label="MOTO HUD">MOTO <span>HUD</span></h1>
-
-      <div class="hero-stage">
-        <div class="device-frame">
-          <img src="img/hero-full.png" alt="Moto HUD FULL layout" onerror="this.style.opacity='0.15'" />
-        </div>
-
-        <p class="hero-sub" data-lang="it">
-          Cruscotto digitale per moto e rally: leggibile al sole o di notte, con doppio trip, dinamica di piega/frenata e avvisi autovelox offline.
-        </p>
-        <p class="hero-sub" data-lang="en">
-          Focused motorcycle and rally cluster: crisp in daylight or night rides, with dual trip, lean/brake dynamics, and offline speed camera alerts.
-        </p>
-
-        <div class="hero-cta">
-          <a class="btn-primary" href="#modes" data-lang="it">Esplora i Layout</a>
-          <a class="btn-primary" href="#modes" data-lang="en">Explore Layouts</a>
-          <a class="btn-secondary" href="#privacy" data-lang="it">Privacy & Sicurezza</a>
-          <a class="btn-secondary" href="#privacy" data-lang="en">Privacy & Safety</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="modes">
-      <div class="section-head">
-        <h2 data-lang="it">Layout pensati per il terreno</h2>
-        <h2 data-lang="en">Layouts tuned for the road</h2>
-        <p data-lang="it">FULL, SPORT e RAID con focus ottico dedicato.</p>
-        <p data-lang="en">FULL, SPORT, and RAID with dedicated visual focus.</p>
-      </div>
-
-      <div class="modes-grid">
-        <article class="mode-card mode-card--sport reveal-card">
-          <img src="img/sport.png" alt="Moto HUD SPORT layout" onerror="this.style.opacity='0.15'" />
-          <div class="card-tag">SPORT · GLOW</div>
-          <h3 data-lang="it">Arco Piega & Frenata G</h3>
-          <h3 data-lang="en">Lean Arc & Brake G</h3>
-          <p data-lang="it">Scala angoli, marcatori MAX SX/DX, barra G frenata e velocità centrale.</p>
-          <p data-lang="en">Angle arc, MAX L/R markers, braking G bar, and center speed.</p>
-        </article>
-
-        <article class="mode-card mode-card--raid reveal-card">
-          <img src="img/raid.png" alt="Moto HUD RAID layout" onerror="this.style.opacity='0.15'" />
-          <div class="card-tag">RAID · GLOW</div>
-          <h3 data-lang="it">Doppio Trip & Rotta</h3>
-          <h3 data-lang="en">Dual Trip & Heading</h3>
-          <p data-lang="it">Trip 1 e Trip 2 sempre visibili, coordinate GPS e riferimento tramonto.</p>
-          <p data-lang="en">Trip 1 and Trip 2 side by side, GPS coordinates, and dusk countdown.</p>
-        </article>
-
-        <article class="mode-card reveal-card">
-          <img src="img/trail.png" alt="Moto HUD TRAIL layout" onerror="this.style.opacity='0.15'" />
-          <div class="card-tag">TRAIL</div>
-          <h3 data-lang="it">Bussola, Pendenza & Baro</h3>
-          <h3 data-lang="en">Compass, Slope & Baro</h3>
-          <p data-lang="it">Quadrante rotta, inclinometro con sagoma moto e trend pressione.</p>
-          <p data-lang="en">Heading dial, slope inclinometer, and barometric trend.</p>
-        </article>
-
-        <article class="mode-card reveal-card">
-          <img src="img/full-lcd.png" alt="Moto HUD LCD contrast layout" onerror="this.style.opacity='0.15'" />
-          <div class="card-tag">LCD / SETTINGS</div>
-          <h3 data-lang="it">Alto Contrasto & Blocco Pioggia</h3>
-          <h3 data-lang="en">High Contrast & Rain Lock</h3>
-          <p data-lang="it">Leggibilità diretta al sole, database velox locale e blocco anti-goccia.</p>
-          <p data-lang="en">Direct-sun readability, local camera DB, and rain touch lock.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="block" id="colors">
-      <div class="section-head">
-        <h2 data-lang="it">Palette Accento</h2>
-        <h2 data-lang="en">Accent Palette</h2>
-        <p data-lang="it">Anteprima rapida dei colori disponibili in app.</p>
-        <p data-lang="en">Quick preview of available accent colors.</p>
-      </div>
-
-      <div class="swatch-bar" role="tablist">
-        <button class="swatch-btn is-active" data-img="img/hero-full.png" style="--swatch:#ff9e1b">
-          <span class="swatch-dot"></span>AMBER
-        </button>
-        <button class="swatch-btn" data-img="img/color-red.png" style="--swatch:#ff3338">
-          <span class="swatch-dot"></span>CORSA RED
-        </button>
-        <button class="swatch-btn" data-img="img/color-green.png" style="--swatch:#38e65c">
-          <span class="swatch-dot"></span>ACID GREEN
-        </button>
-        <button class="swatch-btn" data-img="img/color-blue.png" style="--swatch:#3d94ff">
-          <span class="swatch-dot"></span>RACE BLUE
-        </button>
-        <button class="swatch-btn" data-img="img/color-yellow.png" style="--swatch:#fad124">
-          <span class="swatch-dot"></span>RALLY YELLOW
-        </button>
-        <button class="swatch-btn" data-img="img/color-cyan.png" style="--swatch:#29dbf5">
-          <span class="swatch-dot"></span>ICE CYAN
-        </button>
-      </div>
-
-      <div class="device-frame reveal-card">
-        <img id="colorPreview" src="img/hero-full.png" alt="Moto HUD accent preview" onerror="this.style.opacity='0.15'" />
-      </div>
-    </section>
-
-    <section class="block" id="guide">
-      <div class="legal-card reveal-card" data-lang="it">
-        <h3>Guida Rapida</h3>
-        <ul>
-          <li><strong>CALIBRA:</strong> a moto dritta per azzerare piega e quota di riferimento.</li>
-          <li><strong>TRIP 1 / TRIP 2:</strong> tocca per alternare; pressione prolungata per reset confermato.</li>
-          <li><strong>VELOX:</strong> database locale OpenStreetMap con filtro direzionale e toggle ON/OFF.</li>
-        </ul>
-      </div>
-      <div class="legal-card reveal-card" data-lang="en">
-        <h3>Quick Start</h3>
-        <ul>
-          <li><strong>CALIBRATE:</strong> while upright to zero lean angle and altitude baseline.</li>
-          <li><strong>TRIP 1 / TRIP 2:</strong> tap to switch; long-press for confirmed reset.</li>
-          <li><strong>CAMERAS:</strong> local OpenStreetMap DB with directional filtering and ON/OFF toggle.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="block" id="privacy">
-      <div class="legal-card reveal-card" data-lang="it">
-        <h3>Privacy & Sicurezza</h3>
-        <p>Nessun tracciamento o invio a server esterni: GPS, sensori e trip restano sul dispositivo. Strumento ausiliario: usa solo supporti sicuri e rispetta le norme locali (inclusi i Paesi con restrizioni sui rilevatori di velocità).</p>
-        <p class="muted">Supporto: <a href="mailto:motohud.app@gmail.com">motohud.app@gmail.com</a></p>
-      </div>
-      <div class="legal-card reveal-card" data-lang="en">
-        <h3>Privacy & Safety</h3>
-        <p>Zero tracking or external servers: GPS, sensors, and trips stay on-device. Supplementary aid only: use secure mounts and follow local laws (including countries restricting speed-camera alerts).</p>
-        <p class="muted">Support: <a href="mailto:motohud.app@gmail.com">motohud.app@gmail.com</a></p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <span>Moto HUD · Speed camera data © OpenStreetMap contributors (ODbL)</span>
-    </div>
-  </footer>
-
-  <script>
-    // Lingua automatica dispositivo + switch manuale
-    const toggleBtn = document.getElementById("toggleLang");
-    const preferredLangs = navigator.languages || [navigator.language || "en"];
-    const startsItalian = preferredLangs.some(l => String(l).toLowerCase().startsWith("it"));
-
-    function applyLang(isEn) {
-      document.body.classList.toggle("en", isEn);
-      document.documentElement.lang = isEn ? "en" : "it";
-      toggleBtn.textContent = isEn ? "IT" : "EN";
-    }
-    applyLang(!startsItalian);
-
-    toggleBtn.addEventListener("click", () => {
-      applyLang(!document.body.classList.contains("en"));
-    });
-
-    // Switch anteprima colori
-    const preview = document.getElementById("colorPreview");
-    document.querySelectorAll(".swatch-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".swatch-btn").forEach(b => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        preview.style.opacity = "1";
-        preview.src = btn.dataset.img;
-      });
-    });
-
-    // Parallasse leggero wordmark + reveal card (rispettando reduced motion)
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const wordmark = document.querySelector(".hero-wordmark");
-
-    if (!reducedMotion && wordmark) {
-      let ticking = false;
-      window.addEventListener("scroll", () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-          const y = Math.min(window.scrollY * 0.22, 92);
-          wordmark.style.setProperty("--wordmark-y", `${y}px`);
-          ticking = false;
-        });
-      }, { passive: true });
-    }
-
-    const revealEls = document.querySelectorAll(".reveal-card");
-
-    function revealVisible() {
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      revealEls.forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < vh * 0.98 && rect.bottom > 0) {
-          el.classList.add("is-visible");
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moto HUD — Strumentazione Digitale per Moto &amp; Rally</title>
+    <style>
+      :root {
+        --bg: #070707;
+        --panel: #111111;
+        --border: #262626;
+        --border-strong: #3a3a3a;
+        --ink: #f5f5f4;
+        --muted: #a1a1aa;
+        --accent: #ff9e1b;
+        --accent-soft: rgba(255, 158, 27, 0.14);
+        --wordmark-y: 0px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Top Nav */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(7, 7, 7, 0.86);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 62px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--ink);
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        font-size: 0.98rem;
+      }
+
+      .brand-dot {
+        width: 10px;
+        height: 10px;
+        background: var(--accent);
+        border-radius: 2px;
+        box-shadow: 0 0 12px rgba(255, 158, 27, 0.7);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 0.9rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 16px;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.15s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--ink);
+      }
+
+      .lang-btn {
+        background: var(--panel);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+      }
+
+      .lang-btn:hover {
+        background: var(--accent-soft);
+      }
+
+      /* Hero + Wordmark Glow */
+      .hero {
+        position: relative;
+        padding: 46px 0 38px;
+        text-align: center;
+        background:
+          radial-gradient(
+            ellipse 72% 44% at 50% 22%,
+            rgba(255, 158, 27, 0.25),
+            rgba(255, 158, 27, 0.07) 48%,
+            transparent 74%
+          ),
+          var(--bg);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 5px 12px;
+        border: 1px solid rgba(255, 158, 27, 0.35);
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+
+      .hero-wordmark {
+        margin: 0;
+        font-size: clamp(64px, 15.5vw, 206px);
+        font-weight: 950;
+        letter-spacing: -0.045em;
+        line-height: 0.86;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.92);
+        text-shadow:
+          0 0 56px rgba(255, 158, 27, 0.26),
+          0 10px 40px rgba(0, 0, 0, 0.85);
+        transform: translate3d(0, var(--wordmark-y), 0);
+        will-change: transform;
+        user-select: none;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-wordmark span {
+        color: var(--accent);
+      }
+
+      .hero-stage {
+        position: relative;
+        z-index: 2;
+        margin-top: -36px;
+      }
+
+      .hero-sub {
+        margin: 18px auto 24px;
+        max-width: 650px;
+        color: var(--muted);
+        font-size: 1.04rem;
+      }
+
+      .hero-cta {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+
+      .btn-primary {
+        display: inline-block;
+        background: var(--accent);
+        color: #090909;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 0.92rem;
+        padding: 12px 20px;
+        border-radius: 8px;
+      }
+
+      .btn-secondary {
+        display: inline-block;
+        background: var(--panel);
+        color: var(--ink);
+        border: 1px solid var(--border-strong);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.92rem;
+        padding: 12px 20px;
+        border-radius: 8px;
+      }
+
+      /* Device Frame */
+      .device-frame {
+        position: relative;
+        background: #0d0d0d;
+        border: 1px solid var(--border-strong);
+        border-radius: 18px;
+        padding: 12px;
+        box-shadow:
+          0 26px 70px rgba(0, 0, 0, 0.78),
+          0 0 90px rgba(255, 158, 27, 0.12);
+        overflow: hidden;
+      }
+
+      .device-frame img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 19.5 / 9;
+        object-fit: cover;
+        border-radius: 12px;
+        background: #050505;
+      }
+
+      /* Sections */
+      section.block {
+        padding: 34px 0;
+      }
+
+      .section-head {
+        margin-bottom: 18px;
+      }
+      .section-head h2 {
+        margin: 0 0 6px;
+        font-size: 1.45rem;
+        letter-spacing: -0.01em;
+      }
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .modes-grid,
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .mode-card,
+      .card {
+        position: relative;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        overflow: hidden;
+      }
+
+      /* Glow mirato su SPORT e RAID */
+      .mode-card--sport {
+        border-color: rgba(255, 158, 27, 0.42);
+        background: radial-gradient(circle at 82% 16%, rgba(255, 158, 27, 0.2), transparent 58%), var(--panel);
+        box-shadow: 0 0 42px rgba(255, 158, 27, 0.1);
+      }
+
+      .mode-card--raid {
+        border-color: rgba(255, 158, 27, 0.36);
+        background: radial-gradient(circle at 18% 84%, rgba(255, 158, 27, 0.18), transparent 60%), var(--panel);
+        box-shadow: 0 0 38px rgba(255, 158, 27, 0.08);
+      }
+
+      .mode-card img {
+        width: 100%;
+        aspect-ratio: 19.5 / 9;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        margin-bottom: 12px;
+        background: #060606;
+      }
+
+      .card-tag {
+        color: var(--accent);
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+
+      .mode-card h3,
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 1.12rem;
+      }
+      .mode-card p,
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      /* Palette Switcher */
+      .swatch-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .swatch-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--panel);
+        color: var(--ink);
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .swatch-btn.is-active {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+
+      .swatch-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--swatch, var(--accent));
+      }
+
+      .legal-card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 14px;
+      }
+
+      .legal-card h3 {
+        margin: 0 0 10px;
+        color: var(--accent);
+        font-size: 1.12rem;
+      }
+      .legal-card p,
+      .legal-card li {
+        font-size: 0.96rem;
+      }
+      .legal-card ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+      .legal-card li {
+        margin-bottom: 6px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      a {
+        color: var(--accent);
+      }
+
+      footer {
+        margin-top: 28px;
+        border-top: 1px solid var(--border);
+        padding: 24px 0 44px;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      /* Reveal animation (solo se JS attiva .reveal-ready) */
+      .reveal-ready .reveal-card {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.55s ease,
+          transform 0.55s ease;
+      }
+
+      .reveal-ready .reveal-card.is-visible,
+      .reveal-card.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      [data-lang="en"] {
+        display: none;
+      }
+      body.en [data-lang="it"] {
+        display: none;
+      }
+      body.en [data-lang="en"] {
+        display: block;
+      }
+      body.en span[data-lang="en"],
+      body.en a[data-lang="en"] {
+        display: inline;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
         }
-      });
-    }
+        .hero-wordmark {
+          transform: none;
+          will-change: auto;
+        }
+        .reveal-ready .reveal-card,
+        .reveal-card {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
 
-    if (reducedMotion || !("IntersectionObserver" in window)) {
-      revealEls.forEach(el => el.classList.add("is-visible"));
-    } else {
-      document.documentElement.classList.add("reveal-ready");
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
+      @media (max-width: 780px) {
+        .nav-links {
+          display: none;
+        }
+        .modes-grid,
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-stage {
+          margin-top: -18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+      <div class="container topbar-inner">
+        <a class="brand" href="#">
+          <span class="brand-dot"></span>
+          <span>MOTO HUD</span>
+        </a>
+        <div class="nav-actions">
+          <nav class="nav-links">
+            <a href="#modes" data-lang="it">Modalità</a>
+            <a href="#modes" data-lang="en">Modes</a>
+            <a href="#colors" data-lang="it">Colori</a>
+            <a href="#colors" data-lang="en">Colors</a>
+            <a href="#guide" data-lang="it">Guida</a>
+            <a href="#guide" data-lang="en">Guide</a>
+            <a href="#privacy" data-lang="it">Privacy</a>
+            <a href="#privacy" data-lang="en">Privacy</a>
+          </nav>
+          <button class="lang-btn" id="toggleLang" type="button" aria-label="Switch language">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="eyebrow" data-lang="it">iOS Landscape · Sensori Locali</div>
+        <div class="eyebrow" data-lang="en">iOS Landscape · Local Sensors</div>
+
+        <h1 class="hero-wordmark" aria-label="MOTO HUD">
+          MOTO
+          <span>HUD</span>
+        </h1>
+
+        <div class="hero-stage">
+          <div class="device-frame">
+            <img src="img/hero-full.png" alt="Moto HUD FULL layout" onerror="this.style.opacity = '0.15'" />
+          </div>
+
+          <p class="hero-sub" data-lang="it">
+            Cruscotto digitale per moto e rally: leggibile al sole o di notte, con doppio trip, dinamica di
+            piega/frenata e avvisi autovelox offline.
+          </p>
+          <p class="hero-sub" data-lang="en">
+            Focused motorcycle and rally cluster: crisp in daylight or night rides, with dual trip, lean/brake dynamics,
+            and offline speed camera alerts.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn-primary" href="#modes" data-lang="it">Esplora i Layout</a>
+            <a class="btn-primary" href="#modes" data-lang="en">Explore Layouts</a>
+            <a class="btn-secondary" href="#privacy" data-lang="it">Privacy &amp; Sicurezza</a>
+            <a class="btn-secondary" href="#privacy" data-lang="en">Privacy &amp; Safety</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="modes">
+        <div class="section-head">
+          <h2 data-lang="it">Layout pensati per il terreno</h2>
+          <h2 data-lang="en">Layouts tuned for the road</h2>
+          <p data-lang="it">FULL, SPORT e RAID con focus ottico dedicato.</p>
+          <p data-lang="en">FULL, SPORT, and RAID with dedicated visual focus.</p>
+        </div>
+
+        <div class="modes-grid">
+          <article class="mode-card mode-card--sport reveal-card">
+            <img src="img/sport.png" alt="Moto HUD SPORT layout" onerror="this.style.opacity = '0.15'" />
+            <div class="card-tag">SPORT · GLOW</div>
+            <h3 data-lang="it">Arco Piega &amp; Frenata G</h3>
+            <h3 data-lang="en">Lean Arc &amp; Brake G</h3>
+            <p data-lang="it">Scala angoli, marcatori MAX SX/DX, barra G frenata e velocità centrale.</p>
+            <p data-lang="en">Angle arc, MAX L/R markers, braking G bar, and center speed.</p>
+          </article>
+
+          <article class="mode-card mode-card--raid reveal-card">
+            <img src="img/raid.png" alt="Moto HUD RAID layout" onerror="this.style.opacity = '0.15'" />
+            <div class="card-tag">RAID · GLOW</div>
+            <h3 data-lang="it">Doppio Trip &amp; Rotta</h3>
+            <h3 data-lang="en">Dual Trip &amp; Heading</h3>
+            <p data-lang="it">Trip 1 e Trip 2 sempre visibili, coordinate GPS e riferimento tramonto.</p>
+            <p data-lang="en">Trip 1 and Trip 2 side by side, GPS coordinates, and dusk countdown.</p>
+          </article>
+
+          <article class="mode-card reveal-card">
+            <img src="img/trail.png" alt="Moto HUD TRAIL layout" onerror="this.style.opacity = '0.15'" />
+            <div class="card-tag">TRAIL</div>
+            <h3 data-lang="it">Bussola, Pendenza &amp; Baro</h3>
+            <h3 data-lang="en">Compass, Slope &amp; Baro</h3>
+            <p data-lang="it">Quadrante rotta, inclinometro con sagoma moto e trend pressione.</p>
+            <p data-lang="en">Heading dial, slope inclinometer, and barometric trend.</p>
+          </article>
+
+          <article class="mode-card reveal-card">
+            <img src="img/full-lcd.png" alt="Moto HUD LCD contrast layout" onerror="this.style.opacity = '0.15'" />
+            <div class="card-tag">LCD / SETTINGS</div>
+            <h3 data-lang="it">Alto Contrasto &amp; Blocco Pioggia</h3>
+            <h3 data-lang="en">High Contrast &amp; Rain Lock</h3>
+            <p data-lang="it">Leggibilità diretta al sole, database velox locale e blocco anti-goccia.</p>
+            <p data-lang="en">Direct-sun readability, local camera DB, and rain touch lock.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="block" id="colors">
+        <div class="section-head">
+          <h2 data-lang="it">Palette Accento</h2>
+          <h2 data-lang="en">Accent Palette</h2>
+          <p data-lang="it">Anteprima rapida dei colori disponibili in app.</p>
+          <p data-lang="en">Quick preview of available accent colors.</p>
+        </div>
+
+        <div class="swatch-bar" role="tablist">
+          <button class="swatch-btn is-active" data-img="img/hero-full.png" style="--swatch: #ff9e1b">
+            <span class="swatch-dot"></span>
+            AMBER
+          </button>
+          <button class="swatch-btn" data-img="img/color-red.png" style="--swatch: #ff3338">
+            <span class="swatch-dot"></span>
+            CORSA RED
+          </button>
+          <button class="swatch-btn" data-img="img/color-green.png" style="--swatch: #38e65c">
+            <span class="swatch-dot"></span>
+            ACID GREEN
+          </button>
+          <button class="swatch-btn" data-img="img/color-blue.png" style="--swatch: #3d94ff">
+            <span class="swatch-dot"></span>
+            RACE BLUE
+          </button>
+          <button class="swatch-btn" data-img="img/color-yellow.png" style="--swatch: #fad124">
+            <span class="swatch-dot"></span>
+            RALLY YELLOW
+          </button>
+          <button class="swatch-btn" data-img="img/color-cyan.png" style="--swatch: #29dbf5">
+            <span class="swatch-dot"></span>
+            ICE CYAN
+          </button>
+        </div>
+
+        <div class="device-frame reveal-card">
+          <img
+            id="colorPreview"
+            src="img/hero-full.png"
+            alt="Moto HUD accent preview"
+            onerror="this.style.opacity = '0.15'"
+          />
+        </div>
+      </section>
+
+      <section class="block" id="guide">
+        <div class="legal-card reveal-card" data-lang="it">
+          <h3>Guida Rapida</h3>
+          <ul>
+            <li>
+              <strong>CALIBRA:</strong>
+              a moto dritta per azzerare piega e quota di riferimento.
+            </li>
+            <li>
+              <strong>TRIP 1 / TRIP 2:</strong>
+              tocca per alternare; pressione prolungata per reset confermato.
+            </li>
+            <li>
+              <strong>VELOX:</strong>
+              database locale OpenStreetMap con filtro direzionale e toggle ON/OFF.
+            </li>
+          </ul>
+        </div>
+        <div class="legal-card reveal-card" data-lang="en">
+          <h3>Quick Start</h3>
+          <ul>
+            <li>
+              <strong>CALIBRATE:</strong>
+              while upright to zero lean angle and altitude baseline.
+            </li>
+            <li>
+              <strong>TRIP 1 / TRIP 2:</strong>
+              tap to switch; long-press for confirmed reset.
+            </li>
+            <li>
+              <strong>CAMERAS:</strong>
+              local OpenStreetMap DB with directional filtering and ON/OFF toggle.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" id="privacy">
+        <div class="legal-card reveal-card" data-lang="it">
+          <h3>Privacy &amp; Sicurezza</h3>
+          <p>
+            Nessun tracciamento o invio a server esterni: GPS, sensori e trip restano sul dispositivo. Strumento
+            ausiliario: usa solo supporti sicuri e rispetta le norme locali (inclusi i Paesi con restrizioni sui
+            rilevatori di velocità).
+          </p>
+          <p class="muted">
+            Supporto:
+            <a href="mailto:motohud.app@gmail.com">motohud.app@gmail.com</a>
+          </p>
+        </div>
+        <div class="legal-card reveal-card" data-lang="en">
+          <h3>Privacy &amp; Safety</h3>
+          <p>
+            Zero tracking or external servers: GPS, sensors, and trips stay on-device. Supplementary aid only: use
+            secure mounts and follow local laws (including countries restricting speed-camera alerts).
+          </p>
+          <p class="muted">
+            Support:
+            <a href="mailto:motohud.app@gmail.com">motohud.app@gmail.com</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <span>Moto HUD · Speed camera data © OpenStreetMap contributors (ODbL)</span>
+      </div>
+    </footer>
+
+    <script>
+      // Lingua automatica dispositivo + switch manuale
+      const toggleBtn = document.getElementById("toggleLang");
+      const preferredLangs = navigator.languages || [navigator.language || "en"];
+      const startsItalian = preferredLangs.some((l) => String(l).toLowerCase().startsWith("it"));
+
+      function applyLang(isEn) {
+        document.body.classList.toggle("en", isEn);
+        document.documentElement.lang = isEn ? "en" : "it";
+        toggleBtn.textContent = isEn ? "IT" : "EN";
+      }
+      applyLang(!startsItalian);
+
+      toggleBtn.addEventListener("click", () => {
+        applyLang(!document.body.classList.contains("en"));
+      });
+
+      // Switch anteprima colori
+      const preview = document.getElementById("colorPreview");
+      document.querySelectorAll(".swatch-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".swatch-btn").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          preview.style.opacity = "1";
+          preview.src = btn.dataset.img;
+        });
+      });
+
+      // Parallasse leggero wordmark + reveal card (rispettando reduced motion)
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const wordmark = document.querySelector(".hero-wordmark");
+
+      if (!reducedMotion && wordmark) {
+        let ticking = false;
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+              const y = Math.min(window.scrollY * 0.22, 92);
+              wordmark.style.setProperty("--wordmark-y", `${y}px`);
+              ticking = false;
+            });
+          },
+          { passive: true },
+        );
+      }
+
+      const revealEls = document.querySelectorAll(".reveal-card");
+
+      function revealVisible() {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        revealEls.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 0.98 && rect.bottom > 0) {
+            el.classList.add("is-visible");
           }
         });
-      }, { threshold: 0.01, rootMargin: "0px 0px -4% 0px" });
+      }
 
-      revealEls.forEach(el => io.observe(el));
-      revealVisible();
-      window.addEventListener("scroll", revealVisible, { passive: true });
-    }
-  </script>
-</body>
+      if (reducedMotion || !("IntersectionObserver" in window)) {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        document.documentElement.classList.add("reveal-ready");
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.01, rootMargin: "0px 0px -4% 0px" },
+        );
+
+        revealEls.forEach((el) => io.observe(el));
+        revealVisible();
+        window.addEventListener("scroll", revealVisible, { passive: true });
+      }
+    </script>
+
+    =======
+    <div class="">&gt;&gt;&gt;&gt;&gt;&gt; 266fcf87d1c63f59a2b4319828ff887cc8bb7741</div>
+  </body>
 </html>
-=======
-    <div class
->>>>>>> 266fcf87d1c63f59a2b4319828ff887cc8bb7741
