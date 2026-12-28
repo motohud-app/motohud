@@ -128,11 +128,56 @@
     .hero-wordmark .w1 { color: var(--accent); }
     .hero-wordmark .w2 { color: var(--ink); }
 
-<div class="hero-icon-stage">
-        <div class="hero-icon-frame">
-          <img src="img/proicon.png" alt="Moto HUD PRO icon" onerror="this.style.opacity='0.2'" />
-        </div>
-      </div>
+/* HERO */
+    .hero {
+      position: relative;
+      padding: 46px 0 60px;
+      text-align: center;
+      background: radial-gradient(ellipse 72% 45% at 50% 25%, rgba(255, 158, 28, 0.24), transparent 72%);
+    }
+    .hero-wordmark {
+      font-size: clamp(64px, 14.5vw, 186px);
+      font-weight: 950;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      user-select: none;
+      margin-bottom: -24px;
+      position: relative;
+      z-index: 1;
+      transform: translate3d(0, var(--wordmark-y), 0);
+      will-change: transform;
+      text-shadow: 0 0 64px rgba(255, 158, 28, 0.28);
+    }
+    .hero-wordmark .w1 { color: var(--accent); }
+    .hero-wordmark .w2 { color: var(--ink); }
+
+    .hero-icon-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .hero-icon-frame {
+      width: clamp(110px, 14vw, 156px);
+      aspect-ratio: 1 / 1;
+      padding: 0;
+      border-radius: 32px;
+      background: #000000;
+      border: 1px solid rgba(255, 158, 28, 0.55);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.9),
+        0 0 60px rgba(255, 158, 28, 0.22);
+      overflow: hidden;
+    }
+    .hero-icon-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 32px;
+      transform: none;
+    }
    .hero-icon-frame {
       width: clamp(110px, 14vw, 156px);
       aspect-ratio: 1 / 1;
