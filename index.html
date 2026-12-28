@@ -128,34 +128,32 @@
     .hero-wordmark .w1 { color: var(--accent); }
     .hero-wordmark .w2 { color: var(--ink); }
 
-    .hero-icon-stage {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 28px;
-    }
+<div class="hero-icon-stage">
+        <div class="hero-icon-frame">
+          <img src="img/MotoHUDPRO.png" alt="Moto HUD PRO icon" onerror="this.style.opacity='0.2'" />
+        </div>
+      </div>
     .hero-icon-frame {
-      width: clamp(148px, 24vw, 224px);
+      width: clamp(164px, 26vw, 240px);
       aspect-ratio: 1 / 1;
-      padding: 10px;
-      border-radius: 40px;
-      background: #0b0b0b;
+      padding: 0;
+      border-radius: 44px;
+      background: #000000;
       border: 1px solid rgba(255, 158, 28, 0.55);
       box-shadow:
-        0 26px 70px rgba(0, 0, 0, 0.9),
+        0 26px 70px rgba(0, 0, 0, 0.92),
         0 0 90px rgba(255, 158, 28, 0.25);
+      overflow: hidden;
     }
-    .hero-icon-frame img,
-    .tier-icon {
+    .hero-icon-frame img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 30px;
-    }
+      border-radius: 44px;
+      transform: scale(1.06); /* mangia eventuali micro-angolini chiari del PNG */
+    } 
+    
     .icon-switch {
       display: inline-flex;
       gap: 8px;
@@ -349,18 +347,21 @@
     .mini-card p, .legal-card p, .legal-card li { color: var(--muted); font-size: 14px; }
     .legal-card ul { padding-left: 18px; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
 
-    .tier-head {
+.tier-head {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 12px;
+      gap: 16px;
+      margin-bottom: 14px;
     }
     .tier-icon {
-      width: 68px;
-      height: 68px;
-      flex: 0 0 68px;
-      border-radius: 16px;
+      width: 92px;
+      height: 92px;
+      flex: 0 0 92px;
+      border-radius: 22px;
+      object-fit: cover;
       border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      transform: scale(1.05);
     }
     .price-card.pro {
       border-color: var(--accent);
@@ -798,17 +799,6 @@
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.dataset.i18n;
         el.innerHTML = currentLang === "en" ? (dict.en[key] || originals[key]) : originals[key];
-      });
-    });
-
-    // Switch anteprima icona FREE / PRO nella Hero
-    const heroIcon = document.getElementById("heroAppIcon");
-    document.querySelectorAll(".icon-switch button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".icon-switch button").forEach(b => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        heroIcon.style.opacity = "1";
-        heroIcon.src = btn.dataset.icon;
       });
     });
 
