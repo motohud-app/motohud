@@ -133,26 +133,28 @@
           <img src="img/MotoHUDPRO.png" alt="Moto HUD PRO icon" onerror="this.style.opacity='0.2'" />
         </div>
       </div>
-    .hero-icon-frame {
-      width: clamp(164px, 26vw, 240px);
+   .hero-icon-frame {
+      width: clamp(110px, 14vw, 156px);
       aspect-ratio: 1 / 1;
       padding: 0;
-      border-radius: 44px;
+      border-radius: 32px;
       background: #000000;
       border: 1px solid rgba(255, 158, 28, 0.55);
       box-shadow:
-        0 26px 70px rgba(0, 0, 0, 0.92),
-        0 0 90px rgba(255, 158, 28, 0.25);
+        0 20px 50px rgba(0, 0, 0, 0.9),
+        0 0 60px rgba(255, 158, 28, 0.22);
       overflow: hidden;
     }
+
     .hero-icon-frame img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 44px;
-      transform: scale(1.06); /* mangia eventuali micro-angolini chiari del PNG */
-    } 
+      border-radius: 32px;
+      transform: scale(1.14);
+      transform-origin: center;
+    }
     
     .icon-switch {
       display: inline-flex;
